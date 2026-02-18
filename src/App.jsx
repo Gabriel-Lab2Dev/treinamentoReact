@@ -1,19 +1,56 @@
 import { useState } from "react";
+import AddTask from "./components/AddTask";
+import Tasks from "./components/Tasks";
 
 function App() {
-  //STATE atualiza a tela, util para mudar algo com interação do usuario
-  const [message, setMessage] = useState("Olá Mundo");
-  //STATE
+  const [tasks, setTasks] = useState([
+    {
+      id: 1,
+      title: "Estudar programação",
+      description:
+        "Estudar programação para se tornar um desenvolvedor full stack",
+      isCompleted: false,
+    },
+    {
+      id: 2,
+      title: "Praticar JavaScript",
+      description:
+        "Criar pequenos projetos e exercícios para reforçar lógica e sintaxe do JavaScript",
+      isCompleted: false,
+    },
+    {
+      id: 3,
+      title: "Aprender frameworks",
+      description:
+        "Estudar frameworks modernos como React para desenvolvimento de interfaces web",
+      isCompleted: false,
+    },
+  ]);
+
+  function onTaskClick(taskId) {
+    const newTasks = tasks.map((task) => {
+      if (task.id === taskId) {
+        return { ...task, isCompleted: !task.isCompleted };
+      }
+      return task;
+    });
+    setTasks(newTasks);
+  }
+
+  function deleteTask(taskId) {
+    const newTasks = tasks.filter((task) => task.id !== taskId);
+    setTasks(newTasks);
+  }
+
   return (
-    <div>
-      <h1>{message}</h1>
-      <button
-        onClick={() => {
-          setMessage("Olá foi clicado");
-        }}
-      >
-        Mudar Mensagem
-      </button>
+    <div className="w-screen h-screen bg-slate-500 flex justify-center p-6">
+      <div className="w-[500px]">
+        <h1 className="text-3xl text-slate-100 font-bold text-center">
+          Gerenciador de Tarefas
+        </h1>
+        <AddTask />
+        <Tasks tasks={tasks} onTaskClick={onTaskClick} deleteTask={deleteTask}/>
+      </div>
     </div>
   );
 }
